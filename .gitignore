@@ -1,6 +1,7 @@
 # Depoya yalnızca orkestra (eklenti) dosyaları girer
 /*
 !/.gitignore
+!/README.md
 !/.claude-plugin/
 !/cv-orkestra/
 

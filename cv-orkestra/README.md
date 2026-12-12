@@ -2,7 +2,7 @@
 
 Öğrencilerin ve yeni mezunların iş ve staj başvurularını yöneten çok ajanlı Claude Code eklentisi: profil çıkarma, GitHub analizi, ilan araştırması, ilana özel CV ve ön yazı, kullanıcının izin penceresinde onayladığı e-posta gönderimi.
 
-> **Durum:** 42 aracın tamamı uygulandı ve otomatik testlerle sınandı. Gerçek bir Gmail hesabı bağlandı; kullanıcının kendi adresine PDF ekli ilk gerçek gönderim, izin penceresi onayıyla başarılı oldu (bkz. `../tasarim/03-teknik-secimler.md` §6 C22). E-posta yalnızca kullanıcının Claude Code izin penceresinde onayladığı paket için, `paket_olustur` → `onay_kaydet` → `eposta_gonder` yoluyla gönderilir. Gmail bağlı değilse gönderilmez; e-posta ve ekler elle gönderim için bir klasöre hazırlanır, o onay bir daha kullanılamaz.
+> **Durum:** 47 aracın tamamı uygulandı ve 129 otomatik testle sınandı. Gerçek bir Gmail hesabıyla, PDF ekli gerçek gönderimler izin penceresi onayıyla başarılı oldu. E-posta yalnızca kullanıcının Claude Code izin penceresinde onayladığı paket için, `paket_olustur` → `onay_kaydet` → `eposta_gonder` yoluyla gönderilir. Gmail bağlı değilse gönderilmez; e-posta ve ekler elle gönderim için bir klasöre hazırlanır, o onay bir daha kullanılamaz.
 
 ## Nasıl çalışır
 
@@ -14,8 +14,6 @@ Her adımın sonunda sıradaki adım seçenek olarak sorulur ("İlan ara", "Şim
 4. `/cv-orkestra:gonder` — hazırlanan e-posta paketi gösterilir ve onaya sunulur; izin penceresinde alıcı, konu, ekler ve paket kodu gösterilir. Paket aynı sohbette `/cv-hazirla` sonunda gösterildiyse ve değişmediyse tek satırla hatırlatılır. Onay tek kullanımlıktır; onaydan sonra PDF, alıcı ya da Gmail hesabı değişirse gönderim durur. Sonucu bilinmeyen gönderim otomatik yeniden denenmez.
 
 **Kendi CV tasarımı:** `/profil` profili CV'nin içeriğinden çıkarır; tasarımı kendiliğinden kopyalamaz, size sorar. CV'niz PDF ya da DOCX ise profil onaylandıktan sonra "Bu CV'nin tasarımını şablon olarak da ekleyeyim mi?" sorusu gelir. Evet derseniz aynı dosya şablon ekleme akışına girer: tasarım PDF'ten benzer biçimde yeniden çizilir (birebir değil; DOCX önce PDF olarak kaydedilir), önizlemeyle birlikte tek soruda kaydetmek ve varsayılan yapmak isteyip istemediğiniz sorulur. Beğendiğiniz başka bir tasarım varsa "Başka bir tasarım ekleyeceğim"i seçip o dosyayı verebilirsiniz. Hayır derseniz CV'ler varsayılan şablonla hazırlanır. Şablon eklemeyi istediğiniz zaman `/cv-orkestra:sablon-ekle` ile de başlatabilirsiniz: `.tex`/`.zip` birebir uyarlanır, PDF ya da görüntü yeniden çizilir. `/cv-hazirla`'ya şablon adı vermezseniz ilk CV'den önce hangi şablonun kullanılacağı söylenir ve başka birini isteyip istemediğiniz sorulur. Bu soru bir kez sorulur: yanıtınız kaydedilir ve sonraki hazırlıklarda yalnızca kullanılan şablon söylenir (tasarım sorusu ve şablon kaydetme yanıtı da kararı kaydeder). Varsayılan yapmadığınız kendi şablonunuz varsa ilk hazırlıkta onu mu varsayılanı mı kullanacağınız bir kez sorulur; yanıtınız hatırlanır, aynı şablon için yeniden sorulmaz. Bu karar yeni yüklediğiniz CV'nin tasarım sorusunu susturmaz; varsayılan şablon sizin kendi şablonunuz değilse her PDF/DOCX CV yüklemesinde sorulur; komutta da seçebilirsiniz: `/cv-orkestra:cv-hazirla <numara> <şablon>`.
-
-Tasarım belgeleri: `../tasarim/01-ajan-mimarisi-ve-akis.md`, `02-veri-modeli.md`, `03-teknik-secimler.md`, `04-gmail-mcp-gecis-raporu.md`.
 
 ## Yapı
 
