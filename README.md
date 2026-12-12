@@ -4,7 +4,6 @@
 
 CV'nizi verirsiniz; CV Orkestra profilinizi çıkarır, size uygun ilanları bulur, her ilan için o ilana özel bir CV ve ön yazı hazırlar, siz onaylayınca başvuru e-postasını Gmail hesabınızdan gönderir. Bütün bunları Claude Code içinde, sohbet ederek yaparsınız.
 
-> *Ajan Orkestrasyonu ve Multimodal Sistemler* dersi projesi, 2026–2027 Güz.
 
 ---
 
