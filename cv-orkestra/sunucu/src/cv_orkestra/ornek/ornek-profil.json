@@ -1,0 +1,27 @@
+{
+  "sema_surumu": 1, "profil_surumu": 1, "durum": "onayli",
+  "olusturulma": "2026-12-09T10:00:00+03:00", "guncellenme": "2026-12-09T10:00:00+03:00",
+  "kisisel": {"ad_soyad": "Deniz Yılmaz Çağlar", "eposta": "deniz.ornek@example.com", "telefon": "+90 555 000 00 00",
+              "sehir": "İzmir", "ulke": "Türkiye", "baglantilar": {"linkedin": "linkedin.com/in/ornek", "github": "github.com/ornek", "web": null},
+              "dogrulandi": true},
+  "egitim": [{"id": "egt-01", "kurum": "Örnek Üniversitesi", "bolum": "Bilgisayar Mühendisliği", "derece": "lisans",
+              "baslangic": "2022-09", "bitis": "2027-06", "bitis_beklenen": true, "not_ortalamasi": "3.21/4.00",
+              "kaynak": "cv", "dogrulandi": true}],
+  "deneyim": [{"id": "dny-01", "kurum": "Örnek Yazılım A.Ş.", "unvan": "Yazılım Stajyeri", "tur": "staj", "sehir": "İzmir",
+               "baslangic": "2025-07", "bitis": "2025-08",
+               "maddeler": [{"id": "dny-01-m1", "metin": "Spring Boot ile REST servisleri geliştirdi.", "beceri_idleri": ["bcr-java", "bcr-spring"]},
+                            {"id": "dny-01-m2", "metin": "Birim testleri yazdı; özel karakterler: %50 & _alt_ #1 ğüşıöç İĞÜŞÖÇ.", "beceri_idleri": ["bcr-java"]}],
+               "kaynak": "cv", "dogrulandi": true}],
+  "projeler": [{"id": "prj-park", "ad": "Otopark Doluluk Takibi", "tur": "kisisel", "aciklama": "Kamera görüntüsünden doluluk tespiti.",
+                "teknolojiler": ["bcr-python", "bcr-opencv"], "tamamlanma": "calisiyor", "github": null,
+                "maddeler": [{"id": "prj-park-m1", "metin": "OpenCV ile görüntü ön işleme hattı kurdu.", "beceri_idleri": ["bcr-opencv"]}],
+                "kaynak": "cv", "dogrulandi": true}],
+  "beceriler": [
+    {"id": "bcr-java", "ad": "Java", "kategori": "programlama_dili", "kanit": ["dny-01"], "kaynak": "cv", "dogrulandi": true},
+    {"id": "bcr-spring", "ad": "Spring Boot", "kategori": "cerceve", "kanit": ["dny-01"], "kaynak": "cv", "dogrulandi": true},
+    {"id": "bcr-python", "ad": "Python", "kategori": "programlama_dili", "kanit": ["prj-park"], "kaynak": "cv", "dogrulandi": true},
+    {"id": "bcr-opencv", "ad": "OpenCV", "kategori": "cerceve", "kanit": ["prj-park"], "kaynak": "cv", "dogrulandi": true}],
+  "diller": [{"id": "dil-en", "dil": "İngilizce", "seviye": "B2", "belge": null, "kaynak": "cv", "dogrulandi": true}],
+  "sertifikalar": [{"id": "srt-01", "ad": "Örnek Bulut Sertifikası", "kurum": "Örnek Kurum", "tarih": "2025-03", "url": null, "kaynak": "cv", "dogrulandi": true}],
+  "eksik_alanlar": []
+}

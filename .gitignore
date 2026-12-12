@@ -1,0 +1,38 @@
+# Depoya yalnızca orkestra (eklenti) dosyaları girer
+/*
+!/.gitignore
+!/.claude-plugin/
+!/cv-orkestra/
+
+# Kişisel veri ve gizli bilgi: asla depoya girmez
+.env
+*.db
+*.db-wal
+*.db-shm
+deneme-veri/
+kayit/
+**/.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# LaTeX ara dosyaları
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# Editör ve sistem dosyaları
+.vscode/
+.idea/
+~$*
+Thumbs.db
+.DS_Store

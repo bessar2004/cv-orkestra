@@ -1,0 +1,18 @@
+{
+  "name": "cv-orkestra",
+  "version": "0.1.0",
+  "description": "Öğrencilerin ve yeni mezunların iş ve staj başvurularını yöneten çok ajanlı Claude Code eklentisi: profil, ilan araştırması, ilana özel CV ve onaylı e-posta gönderimi.",
+  "author": {
+    "name": "CV Orkestra ekibi"
+  },
+  "keywords": ["cv", "özgeçmiş", "staj", "iş başvurusu", "latex", "gmail"],
+  "network": {
+    "hosts": [
+      "gmailmcp.googleapis.com",
+      "oauth2.googleapis.com",
+      "accounts.google.com",
+      "api.github.com",
+      "github.com"
+    ]
+  }
+}

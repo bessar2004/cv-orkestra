@@ -1,0 +1,3 @@
+{"ad": "sade", "kaynak": "hazir", "motor": "pdflatex", "ana_dosya": "cv.tex.j2", "diller": ["tr", "en"],
+ "bolumler": ["ozet", "egitim", "deneyim", "projeler", "beceriler", "diller", "sertifikalar"], "sutun": 1, "ats_uyarisi": null,
+ "aciklama": "Tek sütun, sade, ATS dostu (Jake's Resume tarzında, CV Orkestra'nın kendi şablonu)"}

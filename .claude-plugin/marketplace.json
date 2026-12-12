@@ -1,0 +1,15 @@
+{
+  "name": "cv-orkestra-yerel",
+  "owner": { "name": "CV Orkestra ekibi" },
+  "metadata": {
+    "description": "CV Orkestra eklentisinin bu bilgisayardaki proje klasöründen kurulması için yerel katalog."
+  },
+  "plugins": [
+    {
+      "name": "cv-orkestra",
+      "source": "./cv-orkestra",
+      "description": "Öğrencilerin ve yeni mezunların iş ve staj başvurularını yöneten çok ajanlı Claude Code eklentisi.",
+      "version": "0.1.0"
+    }
+  ]
+}

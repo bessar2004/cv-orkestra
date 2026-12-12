@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "cv-orkestra": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}/sunucu",
+        "cv-orkestra-sunucu"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv",
+        "CV_ORKESTRA_MOD": "etkilesimli",
+        "CV_ORKESTRA_EKLENTI_KOK": "${CLAUDE_PLUGIN_ROOT}",
+        "CV_ORKESTRA_EKLENTI_VERI": "${CLAUDE_PLUGIN_DATA}"
+      }
+    }
+  }
+}

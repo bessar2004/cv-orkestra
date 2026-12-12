@@ -1,0 +1,50 @@
+%% CV Orkestra "sade" şablonu (tek sütun, ATS dostu).
+\documentclass[a4paper,10.5pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.6cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={\VAR{kisi.ad_soyad|latex} CV}, pdfauthor={\VAR{kisi.ad_soyad|latex}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries\raggedright}{}{0em}{}[\vspace{-0.5ex}\titlerule]
+\titlespacing{\section}{0pt}{1.6ex}{1ex}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15ex,topsep=0.3ex,parsep=0pt}
+\newcommand{\oge}[4]{\textbf{#1}\hfill #3\par\textit{#2}\hfill\textit{#4}\par}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries \VAR{kisi.ad_soyad|latex}}\par\vspace{0.6ex}
+  %% Ayırıcı yalnızca satır kırılmazsa basılır (C23: satır sonunda sarkan "|"); öğeler bölünmez.
+  \small \BLOCK{ for x in kisi.iletisim }\mbox{\VAR{x|latex}}\BLOCK{ if not loop.last }\discretionary{}{}{\hbox{\kern0.5em\textbar\kern0.5em}}\BLOCK{ endif }\BLOCK{ endfor }
+\end{center}
+\BLOCK{ if ozet }
+\section{\VAR{basliklar.ozet|latex}}
+\VAR{ozet|latex}
+\BLOCK{ endif }
+\BLOCK{ for bolum in bolumler }
+\section{\VAR{bolum.baslik|latex}}
+\BLOCK{ if bolum.duz }
+\begin{itemize}[leftmargin=0pt,label={}]
+\BLOCK{ for o in bolum.ogeler }  \item \textbf{\VAR{o.baslik|latex}}\BLOCK{ if o.alt_baslik }: \VAR{o.alt_baslik|latex}\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{itemize}
+\BLOCK{ else }
+\BLOCK{ for o in bolum.ogeler }
+\oge{\VAR{o.baslik|latex}}{\VAR{(o.alt_baslik or '')|latex}}{\VAR{(o.tarih or '')|latex}}{\VAR{(o.yer or '')|latex}}
+\BLOCK{ if o.maddeler }
+\begin{itemize}
+\BLOCK{ for m in o.maddeler }  \item \VAR{m|latex}
+\BLOCK{ endfor }
+\end{itemize}
+\BLOCK{ endif }
+\vspace{0.6ex}
+\BLOCK{ endfor }
+\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{document}

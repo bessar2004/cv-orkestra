@@ -1,0 +1,125 @@
+{
+  "description": "CV Orkestra hook'ları: onay (ask), gönderim kontrolü, deneme gönderimi penceresi (C51), Gmail koruma ve ilan araştırıcısının web okuma izni (C40), eklentinin güvenli araçlarının izni (C41). Tasarım: tasarim/03-teknik-secimler.md T10.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__onay_kaydet",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--no-project",
+              "--directory",
+              "${CLAUDE_PLUGIN_ROOT}/sunucu",
+              "python",
+              "-I",
+              "src/cv_orkestra/hooklar.py",
+              "onay"
+            ],
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__eposta_gonder",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--no-project",
+              "--directory",
+              "${CLAUDE_PLUGIN_ROOT}/sunucu",
+              "python",
+              "-I",
+              "src/cv_orkestra/hooklar.py",
+              "gonderim"
+            ],
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__deneme_gonder",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--no-project",
+              "--directory",
+              "${CLAUDE_PLUGIN_ROOT}/sunucu",
+              "python",
+              "-I",
+              "src/cv_orkestra/hooklar.py",
+              "deneme"
+            ],
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*([Gg]mail|[Gg]oogle|[Mm]ail).*__.*(send|reply|forward|draft).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--no-project",
+              "--directory",
+              "${CLAUDE_PLUGIN_ROOT}/sunucu",
+              "python",
+              "-I",
+              "src/cv_orkestra/hooklar.py",
+              "gmail-koruma"
+            ],
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "WebSearch|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--no-project",
+              "--directory",
+              "${CLAUDE_PLUGIN_ROOT}/sunucu",
+              "python",
+              "-I",
+              "src/cv_orkestra/hooklar.py",
+              "web-okuma"
+            ]
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__plugin_cv-orkestra_cv-orkestra__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--no-project",
+              "--directory",
+              "${CLAUDE_PLUGIN_ROOT}/sunucu",
+              "python",
+              "-I",
+              "src/cv_orkestra/hooklar.py",
+              "eklenti-araclari"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

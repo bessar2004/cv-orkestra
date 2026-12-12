@@ -1,0 +1,16 @@
+{
+  "dil": "tr",
+  "ozet": {"metin": "Java ve Spring Boot ile staj deneyimi olan, görüntü işleme projeleri geliştiren bilgisayar mühendisliği öğrencisi.",
+           "kaynaklar": ["dny-01", "prj-park"]},
+  "bolumler": [
+    {"tur": "egitim", "ogeler": [{"profil_id": "egt-01", "maddeler": []}]},
+    {"tur": "deneyim", "ogeler": [{"profil_id": "dny-01", "maddeler": [
+        {"metin": "Spring Boot ile REST servisleri geliştirdim.", "kaynaklar": ["dny-01-m1"], "donusum": "yeniden_ifade"},
+        {"metin": "Birim testleri yazdım; özel karakterler: %50 & _alt_ #1 ğüşıöç İĞÜŞÖÇ.", "kaynaklar": ["dny-01-m2"], "donusum": "aynen"}]}]},
+    {"tur": "projeler", "ogeler": [{"profil_id": "prj-park", "maddeler": [
+        {"metin": "OpenCV ile görüntü ön işleme hattı kurdum.", "kaynaklar": ["prj-park-m1"], "donusum": "yeniden_ifade"}]}]},
+    {"tur": "beceriler", "ogeler": [{"profil_id": "bcr-java"}, {"profil_id": "bcr-spring"}, {"profil_id": "bcr-python"}, {"profil_id": "bcr-opencv"}]},
+    {"tur": "diller", "ogeler": [{"profil_id": "dil-en"}]},
+    {"tur": "sertifikalar", "ogeler": [{"profil_id": "srt-01"}]}
+  ]
+}

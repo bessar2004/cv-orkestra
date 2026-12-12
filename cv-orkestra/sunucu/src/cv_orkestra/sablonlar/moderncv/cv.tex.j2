@@ -1,0 +1,32 @@
+%% CV Orkestra "moderncv" şablonu: TeX Live'daki moderncv sınıfını (LPPL) kullanır.
+\documentclass[10.5pt,a4paper,sans]{moderncv}
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.82]{geometry}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\name{\VAR{kisi.ad|latex}}{\VAR{kisi.soyad|latex}}
+\BLOCK{ if kisi.eposta }\email{\VAR{kisi.eposta|latex}}\BLOCK{ endif }
+\BLOCK{ if kisi.telefon }\phone[mobile]{\VAR{kisi.telefon|latex}}\BLOCK{ endif }
+\BLOCK{ if kisi.konum }\address{\VAR{kisi.konum|latex}}{}{}\BLOCK{ endif }
+\BLOCK{ if kisi.linkedin }\homepage{\VAR{kisi.linkedin|latex}}\BLOCK{ endif }
+\BLOCK{ if kisi.github }\extrainfo{\VAR{kisi.github|latex}}\BLOCK{ endif }
+\begin{document}
+\makecvtitle
+\BLOCK{ if ozet }
+\section{\VAR{basliklar.ozet|latex}}
+\cvitem{}{\VAR{ozet|latex}}
+\BLOCK{ endif }
+\BLOCK{ for bolum in bolumler }
+\section{\VAR{bolum.baslik|latex}}
+\BLOCK{ for o in bolum.ogeler }
+\BLOCK{ if bolum.duz }
+\cvitem{\VAR{o.baslik|latex}}{\VAR{(o.alt_baslik or '')|latex}}
+\BLOCK{ else }
+\cventry{\VAR{(o.tarih or '')|latex}}{\VAR{o.baslik|latex}}{\VAR{(o.alt_baslik or '')|latex}}{\VAR{(o.yer or '')|latex}}{}{\BLOCK{ if o.maddeler }\begin{itemize}\BLOCK{ for m in o.maddeler }\item \VAR{m|latex}\BLOCK{ endfor }\end{itemize}\BLOCK{ endif }}
+\BLOCK{ endif }
+\BLOCK{ endfor }
+\BLOCK{ endfor }
+\end{document}
