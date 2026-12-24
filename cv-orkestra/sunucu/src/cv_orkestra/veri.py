@@ -33,7 +33,7 @@ def disa_aktar(d: Depo) -> dict[str, Any]:
     hedef.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(hedef, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("veritabani.json", json.dumps(dokum, ensure_ascii=False, indent=2))
-        for klasor in ("profil", "github", "arastirmalar", "basvurular", "sablonlar"):
+        for klasor in ("profil", "fotograf", "github", "arastirmalar", "basvurular", "sablonlar"):
             for yol in (d.kok / klasor).rglob("*"):
                 if yol.is_file() and "_onizleme" not in yol.parts:
                     z.write(yol, yol.relative_to(d.kok).as_posix())

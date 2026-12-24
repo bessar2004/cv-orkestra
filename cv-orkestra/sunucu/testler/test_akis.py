@@ -1142,6 +1142,9 @@ class GonderimAkisi(unittest.TestCase):
             self.assertEqual(self.A.planli_arama_listele()["planli_aramalar"], [])
 
     def test_16_disa_aktar_ve_basvuru_sil(self):
+        foto = self.klasor / "fotograf" / "fotograf.png"
+        foto.parent.mkdir(exist_ok=True)
+        foto.write_bytes(b"sahte-foto")
         z = self.A.disa_aktar()
         # C44: arşiv veri klasörünün dışında, yanındaki klasörde; 'tümünü sil' ona dokunmaz (test_17)
         arsiv_klasoru = Path(z["dosya"]).parent
@@ -1150,6 +1153,8 @@ class GonderimAkisi(unittest.TestCase):
         type(self).arsiv = Path(z["dosya"])
         with zipfile.ZipFile(z["dosya"]) as arsiv:
             adlar = arsiv.namelist()
+            # C70 (24 Aralık denemesi #21): fotoğraf arşive girmiyordu; 'tümünü sil' sonrası kayboluyordu
+            self.assertEqual(arsiv.read("fotograf/fotograf.png"), b"sahte-foto")
         self.assertIn("veritabani.json", adlar)
         self.assertTrue(any(a.startswith("profil/") for a in adlar))
         klasor = Path(self.A.gecmis()["basvurular"][0]["klasor"])

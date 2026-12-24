@@ -396,7 +396,7 @@ def planli_arama_sil(planli_arama_id: int) -> dict:
 # ---------------------------------------------------------------- Veri
 @arac("veri")
 def disa_aktar() -> dict:
-    """Profil, tercihler, belgeler ve veritabanının JSON dökümünü .zip olarak çıkarır. Arşiv veri klasörünün DIŞINDAKİ 'CV Orkestra Dışa Aktarım' klasörüne yazılır; tümünü silme ona dokunmaz."""
+    """Profil, tercihler, profil fotoğrafı, belgeler ve veritabanının JSON dökümünü .zip olarak çıkarır. Arşiv veri klasörünün DIŞINDAKİ 'CV Orkestra Dışa Aktarım' klasörüne yazılır; tümünü silme ona dokunmaz."""
     from . import veri
     return veri.disa_aktar(depo())
 
